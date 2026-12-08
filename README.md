@@ -1,11 +1,13 @@
 # 在臺外國學位生資料探索
 
-[互動網站](https://fritzcoding.github.io/taiwan-student-data-explorer/)｜114 學年度（2025–2026）教育部開放資料。選擇國別與學校，比較各學制分布。
+[開啟互動網站](https://fritzcoding.github.io/taiwan-student-data-explorer/)
 
-## 資料來源與處理
+資料來源：[教育部114學年度表116-4原始Excel](https://stats.moe.gov.tw/files/detail/114/114_116-4.xlsx)。`source_114_116-4.csv` 是原始Excel第一張工作表用 LibreOffice 匯出為 UTF-8 的快照。請保留原始檔。
 
-[教育部統計處表 116-4 原始 Excel](https://stats.moe.gov.tw/files/detail/114/114_116-4.xlsx)。範圍是正式修讀學位的外國學生。整理為校院與國別明細，排除小計避免重複加總，核對 132 個校院小計、學制和性別加總及全國總數 60,289 人。每個比例使用同一國別與範圍的總人數作分母。
+## 重現完整處理
 
-全臺基準包含選定學校；原表沒有明細的組合不推定為零。資料為單一學年度在學人數，無法判斷因果或錄取率；小樣本應謹慎解讀。
+使用 Python 3 標準函式庫，在此目錄執行 `python build_site_data.py`。腳本先執行 `preprocess.py`，產出 `school_country.csv` 和 `audit.json`，再將資料寫入 `data.js`。以瀏覽器開啟 `index.html`；不需要 Python 伺服器、付費Excel或安裝套件。
 
-開啟 index.html 即可使用，不需要付費軟體或後端伺服器。預設印尼與國立臺灣海洋大學：36 人，全臺 6,025 人；研究生比例分別為 88.9% 和 39.8%。
+Python檢查15個統計欄位，逐校核對132個小計、全國總數60,289，以及學制與性別合計，並檢查重複鍵與負數。網站中「逐步處理」按鈕是在瀏覽器中以JavaScript對原表四列真實樣本執行的示範，並非在GitHub Pages上執行Python；完整資料處理使用上述Python命令。
+
+每筆處理結果代表一個校院與國別。全臺比較包含選定學校；沒有明細不推定為零。原始資料為單一學年度正式修讀學位的外國學生，不涵蓋所有境外生，不能推論原因或入學機率。
